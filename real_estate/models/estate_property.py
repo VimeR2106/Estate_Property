@@ -30,7 +30,7 @@ class EstateProperty(models.Model):
     active = fields.Boolean(default=True)
     last_seen = fields.Datetime("Last Seen", default=fields.Datetime.now)
     state = fields.Selection(
-        default ='new',
+        default ='new', copy = False,
         selection=[('new','New'),('received','Offer Received'),('accepted','Offer Accepted'),('sold','Sold'),('canceled','Canceled')]
     )
 
