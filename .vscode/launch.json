@@ -1,36 +1,25 @@
 {
     "version": "0.2.0",
     "configurations": [
-                
         {
-            "name": "16.0 Training",
-            "type": "python",
+            "name": "Docker Debug",
+            "type": "docker",
             "request": "launch",
-            "program": "/home/roman/Odoo/16.0/src/odoo/odoo-bin",
-            "args": [
-                "--config=/home/roman/Odoo/config/odoo-local-16.conf",
-                "--database=16.0_training",
-                "--init=real_estate",
-                //"--update=hospital_management", 
-                //"--test-enable",
-                //"--stop-after-init"
-            ],
-            "console": "integratedTerminal",
-        },   
-        {
-            "name": "16.0 Stock Test",
-            "type": "python",
-            "request": "launch",
-            "program": "/home/roman/Odoo/16.0/src/odoo/odoo-bin",
-            "args": [
-                "--config=/home/roman/Odoo/config/odoo-local-16.conf",
-                "--database=16.0_training",
-                //"--init=prt_product_tweaks_sku",
-                //"--update=prt_product_tweaks_sku", 
-                "--test-enable",
-                "--stop-after-init"
-            ],
-            "console": "integratedTerminal",
+
+            // This is the task configuren
+            "preLaunchTask": "odoo-debug",
+
+            // remoteRoot is given as 
+            // '/home/{odoo_user_name}/odoo' where odoo_user_name == odoo
+            // Update it if you are using some other username in your image
+            "python": {
+                "pathMappings": [
+                    {
+                        "localRoot": "${env:HOME}/odoo",
+                        "remoteRoot": "/home/odoo/odoo"
+                    }
+                ],
+            },
         }
     ]
 }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="estate_property_tag_demo_1" model="estate.property.tag">
+        <field name="name">Nice</field>
+    </record>
+
+    <record id="estate_property_tag_demo_2" model="estate.property.tag">
+        <field name="name">Bad</field>
+    </record>
+
+    <record id="estate_property_tag_demo_3" model="estate.property.tag">
+        <field name="name">Cozy</field>
+    </record>
+
+</odoo>

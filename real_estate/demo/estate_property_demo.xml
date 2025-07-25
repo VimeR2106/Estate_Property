@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="estate_property_demo_1" model="estate.property">
+        <field name="name">House</field>
+        <field name="description">So good place!</field>
+        <field name="postcode">1983</field>
+        <field name="expected_price">10000</field>
+        <field name="living_area">250</field>
+        <field name="garage">True</field>
+        <field name="garden">True</field>
+        <field name="property_type_id" ref="real_estate.estate_property_type_demo_1"/>
+        <field name="tag_ids" eval="[(4, ref('real_estate.estate_property_tag_demo_1')), (4, ref('real_estate.estate_property_tag_demo_3'))]"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="estate_property_demo_2" model="estate.property">
+        <field name="name">Flat</field>
+        <field name="description">By river</field>
+        <field name="postcode">2007</field>
+        <field name="expected_price">5000</field>
+        <field name="living_area">175</field>
+        <field name="garage">True</field>
+        <field name="property_type_id" ref="real_estate.estate_property_type_demo_2"/>
+        <field name="tag_ids" eval="[(4, ref('real_estate.estate_property_tag_demo_2'))]"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="estate_property_demo_3" model="estate.property">
+        <field name="name">Box</field>
+        <field name="description">On this place died Fredi Mercuri</field>
+        <field name="postcode">1488</field>
+        <field name="expected_price">2000</field>
+        <field name="living_area">80</field>
+        <field name="garden">True</field>
+        <field name="property_type_id" ref="real_estate.estate_property_type_demo_1"/>
+        <field name="tag_ids" eval="[(4, ref('real_estate.estate_property_tag_demo_3'))]"/>
+        <field name="user_id" ref="base.user_demo"/>
+    </record>
+    
+</odoo>
