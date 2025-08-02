@@ -81,7 +81,7 @@
           // Odoo config file location
           "--config=${config:containerOdooRoot}/docker-odoo-debug/${config:odooVersion}/odoo-docker.conf",
           // Uncomment the line below to Use selected DB only
-          "--database=18.0_yolo",
+          "--database=18.0_training",
           // Uncomment the line below to automatically update the moduel(s)
           // "--update=my_odoo_module",
            "--init=real_estate",

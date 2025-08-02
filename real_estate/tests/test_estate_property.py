@@ -30,3 +30,9 @@ class TestRealEstate(TestRealEstateCommon):
         with self.assertRaises(UserError) as  error:
             self.property_1.action_cancel_property()
         self.assertIn("Sold property can not be canceled.", str(error.exception), "Sold property can not be canceled.")
+
+    def test_action_sold_property(self):
+        self.property_1.state = 'received'
+        with self.assertRaises(UserError) as error:
+            self.property_1.action_sold_property()
+        self.assertIn("You can't sell property with no offers accepted.",str(error.exception),"You can't sell property with no offers accepted.")

@@ -68,14 +68,20 @@ class EstatePropertyOffer(models.Model):
     
     @api.constrains('price')
     def _check_price(self):
+        if self.env.context.get('skip_offer_check'):
+            return  # Отключаем проверку при загрузке демо-данных
+
         for record in self:
             if record.price < record.property_id.expected_price * 0.9:
-                raise ValidationError(_
-                    ("The selling price must be at least 90%' 'of the expected price!"
-                     "You must reduce the expected price if you want to accept this offer.")
-                )
+                raise ValidationError(_(
+                    "The selling price must be at least 90%% of the expected price! "
+                    "You must reduce the expected price if you want to accept this offer."
+                ))
             if record.price < record.property_id.best_price:
-                raise ValidationError(_("You can't create an offer with a lower amount than an existing offer."))
+                raise ValidationError(_(
+                    "You can't create an offer with a lower amount than an existing offer."
+                ))
+
 
     ##############
     # CRUD Methods

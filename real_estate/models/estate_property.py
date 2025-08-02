@@ -1,7 +1,7 @@
 from datetime import date
 from dateutil.relativedelta import relativedelta
 from odoo import _, fields, models, api
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 class EstateProperty(models.Model):
     _name = "estate.property"
@@ -110,6 +110,7 @@ class EstateProperty(models.Model):
                     }
                 )
 
+
     ##############
     # CRUD Methods
     ##############
@@ -138,12 +139,18 @@ class EstateProperty(models.Model):
             )
 
     def action_sold_property(self):
+        '''
+        When the sold button is pressed, state update to sold 
+        '''
         for record in self:
-            record.update(
-                {
-                    "state":"sold"
-                }
-            )
+            if record.state=='accepted':
+                record.update(
+                    {
+                        "state":"sold"
+                    }
+                )
+            else:
+                raise UserError(_("You can't sell property with no offers accepted."))
 
     # def unlink(self):
     #     for record in self:

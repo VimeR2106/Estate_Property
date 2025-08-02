@@ -5,15 +5,13 @@
     'summary': 'Shlimazes second module',
     'website': 'https://www.odoo.com/app/estate_property',
     'depends': [
-        'base',
         'account',
         'mail',
+        'real_estate'
     ],
     'data': [
     ],
     'demo': [
     ],
-    'installable': True,
-    'application': True,
     'license': 'LGPL-3',
 }
